@@ -74,6 +74,8 @@ Route::middleware('auth:sanctum')->group(function () {
         // Logros/Errores: maestros y admin pueden crear y editar
         Route::post('/logros-errores', [LogroErrorController::class, 'store']);
         Route::put('/logros-errores/{id}', [LogroErrorController::class, 'update']);
+
+        
     });
 
     // ────────────────────────────────────────────────────
@@ -111,5 +113,15 @@ Route::middleware('auth:sanctum')->group(function () {
         // Reportes
         Route::get('/reportes/matricula', [ReporteController::class, 'matricula']);
         Route::get('/reportes/meritos', [ReporteController::class, 'meritos']);
+        
+        // Áreas
+        Route::post('/areas', [AreaController::class, 'store']);
+        Route::put('/areas/{id}', [AreaController::class, 'update']);
+        Route::delete('/areas/{id}', [AreaController::class, 'destroy']);
+
+        // Materias
+        Route::post('/materias', [MateriaController::class, 'store']);
+        Route::put('/materias/{id}', [MateriaController::class, 'update']);
+        Route::delete('/materias/{id}', [MateriaController::class, 'destroy']);
     });
 });
